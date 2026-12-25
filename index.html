@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="Resize your videos for YouTube, Instagram, TikTok, Snapchat, and Facebook. Free, private, and processed in your browser."
+    />
+    <title>Frameflow — one video, every format</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Frameflow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 10.5 16 6l9 4.5v11L16 26l-9-4.5v-11Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="m13 12 7 4-7 4v-8Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>frameflow</span>
+      </a>
+      <div class="topbar-note"><span class="privacy-dot"></span> Private by design · No account needed</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="eyebrow"><span class="sparkle">✳</span> THE QUICKER WAY TO REPURPOSE VIDEO</div>
+        <h1 id="hero-title">One video.<br /><span>Every format.</span></h1>
+        <p class="hero-copy">Pick where it’s going. Frameflow makes a ready-to-post version — right here in your browser.</p>
+
+        <div class="privacy-pill">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 4 5v4.7c0 3.8 2.5 6.3 6 7.8 3.5-1.5 6-4 6-7.8V5l-6-2.5Zm-2.7 7 1.8 1.8 3.8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Your video stays on your device
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Video converter">
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div><h2>Bring your video</h2><p>Choose a file or paste a direct video link.</p></div>
+        </div>
+
+        <div class="source-grid">
+          <label class="dropzone" id="dropzone" for="video-file" tabindex="0">
+            <input id="video-file" type="file" accept="video/*,.mp4,.mov,.webm,.m4v,.mkv" />
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none"><path d="M14 18V5m0 0L9.5 9.5M14 5l4.5 4.5M5 17v5h18v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <strong>Drop a video here</strong>
+            <span class="drop-hint">or <span class="link-text">browse files</span> · MP4, MOV, WebM and more</span>
+            <span class="limit-hint">Up to 250 MB · Your file never leaves this browser</span>
+          </label>
+
+          <div class="or-divider"><span>OR</span></div>
+
+          <form id="url-form" class="url-card">
+            <label for="video-url">Paste a direct video URL</label>
+            <div class="url-control">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 11.8a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5l-1.1 1.1m.7 5.4a3.2 3.2 0 0 1-4.5 0 3.2 3.2 0 0 1 0-4.5l2-2a3.2 3.2 0 0 1 4.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="video-url" type="url" inputmode="url" placeholder="https://example.com/video.mp4" autocomplete="url" />
+              <button class="button button-dark button-small" type="submit">Import</button>
+            </div>
+            <p class="url-hint">Direct file links only. Social post links and links that block browser access won’t work.</p>
+          </form>
+        </div>
+        <div id="source-status" class="source-status" role="status" aria-live="polite"></div>
+        <div id="video-info" class="video-info" hidden></div>
+
+        <div class="section-rule"></div>
+
+        <div class="step-heading">
+          <span class="step-number">02</span>
+          <div><h2>Choose your destinations</h2><p>Make one version or queue up a batch.</p></div>
+          <span class="selection-count" id="selection-count">0 selected</span>
+        </div>
+
+        <div class="platform-filters" id="platform-filters" role="group" aria-label="Filter by platform"></div>
+        <div class="preset-list" id="preset-list" aria-live="polite"></div>
+
+        <div class="output-options">
+          <div class="output-label">
+            <span class="output-label-icon" aria-hidden="true">↗</span>
+            <span><strong>Export format</strong><small>Based on what this browser can encode</small></span>
+          </div>
+          <label class="select-wrap" for="output-format">
+            <select id="output-format" aria-label="Output video format"></select>
+            <span aria-hidden="true">⌄</span>
+          </label>
+        </div>
+
+        <div class="convert-row">
+          <button id="convert-button" class="button button-primary" type="button" disabled>
+            <span>Make my videos</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <span class="convert-note">Free · No watermark · Nothing uploaded</span>
+        </div>
+
+        <section id="progress-section" class="progress-section" aria-live="polite" hidden>
+          <div class="progress-top">
+            <div><span class="status-orb"></span><strong id="progress-title">Getting ready…</strong></div>
+            <button id="cancel-button" class="text-button" type="button">Cancel</button>
+          </div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+          <p id="progress-detail"></p>
+          <div id="progress-queue" class="progress-queue"></div>
+        </section>
+
+        <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div><div class="eyebrow success-eyebrow">READY TO POST</div><h2 id="results-title">Your videos are ready.</h2></div>
+            <button id="download-all" class="button button-dark" type="button">Download all <span aria-hidden="true">↓</span></button>
+          </div>
+          <div id="results-list" class="results-list"></div>
+        </section>
+      </section>
+
+      <section class="how-it-works" aria-label="How Frameflow works">
+        <div><span class="feature-icon feature-purple">✦</span><strong>Made for each feed</strong><p>Pick a platform and a placement. Get its matching frame.</p></div>
+        <div><span class="feature-icon feature-green">◉</span><strong>Private from the start</strong><p>Video processing runs locally. Your footage isn’t sent to us.</p></div>
+        <div><span class="feature-icon feature-orange">↗</span><strong>Simple, not another editor</strong><p>No timeline, account, watermark, or settings to wrestle with.</p></div>
+      </section>
+    </main>
+
+    <footer class="footer" id="about">
+      <a class="brand brand-footer" href="./"><span class="brand-mark" aria-hidden="true">f</span><span>frameflow</span></a>
+      <div class="footer-copy"><span>Free video resizing, on your device.</span><a href="https://github.com/chrishowardfm-crypto/frameflow" target="_blank" rel="noreferrer">Open source on GitHub ↗</a></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a><a href="./formats.json">Platform presets</a>
+        <a href="https://github.com/chrishowardfm-crypto/frameflow#privacy" target="_blank" rel="noreferrer">Privacy</a>
+        <a href="https://github.com/chrishowardfm-crypto/frameflow#terms" target="_blank" rel="noreferrer">Terms</a>
+        <a href="https://github.com/chrishowardfm-crypto/frameflow/issues" target="_blank" rel="noreferrer">Contact</a>
+      </nav>
+      <p class="footer-disclaimer">Platform formats change and can vary by placement, account, and region. Presets are export recommendations, not platform guarantees. Always review the destination’s current specs before publishing.</p>
+    </footer>
+
+    <video id="source-video" playsinline muted></video>
+    <canvas id="render-canvas" hidden></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
